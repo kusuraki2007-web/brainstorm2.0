@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Brainstorm - Java Quiz</title>
+<meta name="claude:search" content="A six-question Java programming quiz with shuffled questions, instant feedback and a final score, in plum and mint.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#2B1B3D;color:#F4EFFA;font-family:Georgia,serif}
+main{max-width:680px;margin:auto;padding:28px 20px}
+small{color:#7CF2C2;font-weight:700;font-size:15px}
+.bar{height:10px;background:#3A2754;border-radius:9px;margin-top:10px}.bar i{display:block;height:100%;background:#7CF2C2;border-radius:9px}
+h2{font-size:26px}
+button{display:block;width:100%;text-align:left;border:0;border-radius:26px;padding:15px 22px;margin:12px 0;background:#3A2754;color:#F4EFFA;font:700 16px system-ui,sans-serif;cursor:pointer}
+button:hover:enabled{filter:brightness(1.2)}
+.ok{background:#7CF2C2;color:#2B1B3D}.no{background:#FF6F91;color:#2B1B3D}.go{background:#7CF2C2;color:#2B1B3D;text-align:center}
+.end{text-align:center;padding-top:60px}.end b{display:block;font-size:90px;color:#7CF2C2}
+</style><main id="m"></main>
+<script>
+const Q=[["Which keyword stops a class from being extended?",["static","final","abstract","private"],1],
+["What is the default value of an int field?",["null","undefined","0","-1"],2],
+["Which collection rejects duplicate elements?",["ArrayList","LinkedList","HashSet","Vector"],2],
+["Which method starts a new thread?",["run()","start()","begin()","execute()"],1],
+["A lambda expression targets which kind of type?",["Any class","Functional interface","Enum","Record"],1],
+["Which statement frees you from closing a resource manually?",["try-with-resources","synchronized","assert","finally-only"],0]];
+let i,s;
+function start(){i=s=0;Q.sort(()=>Math.random()-.5);show()}
+function show(){
+ if(i>=Q.length){const t=s==Q.length?"Flawless. You know your Java.":s>=Q.length/2?"Solid run. A few gaps to close.":"Good start. Try again and beat it.";
+  m.innerHTML=`<div class="end"><b>${s} / ${Q.length}</b><p>${t}</p><button class="go" onclick="start()">Play again</button></div>`;return}
+ const [q,o,a]=Q[i];
+ m.innerHTML=`<small>Question ${i+1} of ${Q.length} &nbsp;|&nbsp; Score <span id="sc">${s}</span></small><div class="bar"><i style="width:${(i+1)/Q.length*100}%"></i></div><h2>${q}</h2>`+
+ o.map((x,n)=>`<button class="opt">${"ABCD"[n]}&emsp;${x}</button>`).join("")+`<p id="f" aria-live="polite">&nbsp;</p>`;
+ const b=[...m.querySelectorAll(".opt")];
+ b.forEach((el,n)=>el.onclick=()=>{b.forEach(x=>x.disabled=true);b[a].classList.add("ok");
+  if(n==a){s++;sc.textContent=s;f.textContent="Correct. Nicely done."}else{el.classList.add("no");f.textContent=`Not quite. The answer is ${o[a]}.`}
+  const nx=document.createElement("button");nx.className="go";nx.textContent=i+1==Q.length?"See my result":"Next question";nx.onclick=()=>{i++;show()};m.append(nx)})
+}
+start();
+</script>
